@@ -1,321 +1,322 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-        }
-        h1 {
-        text-align: center;
-        margin-bottom: 25px;
-        text-decoration: underline;
-        }
-        
-        .section {
-            margin-bottom: 40px;
-            font-weight: bold;
-        }
-        .teacher {
-            display: inline-block;
-            height:100px;
-            width: 150px;
-            margin: 10px;
-            text-align: center;
-            margin-bottom: 25px;
-        }
-        .teacher img {
-            height:150px;
-            width: 75%;
-            border-radius: 15px;
-            box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3); /* Shadow effect */
-        }
-        .teacher-name {
-            margin-top: 10px;
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 38px;
-            
-        }
-        .section-title {
-            font-size: 24px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        footer {
-            background-color: #333;
-            color: #fff;
-            padding: 1.5em;
-            text-align: center;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Our Teachers | AMMHSS Edayaranmula</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f7fb;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #64748b;
+      --accent: #2457a7;
+      --accent-soft: #e8f0ff;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, .08);
+      --footer: #172033;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0b1220;
+      --surface: #151f30;
+      --text: #edf2fb;
+      --muted: #a7b4c8;
+      --accent: #8db7ff;
+      --accent-soft: #203451;
+      --border: #2b3a50;
+      --shadow: 0 8px 24px rgba(0, 0, 0, .24);
+      --footer: #080e19;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]):not([data-theme="dark"]) {
+        color-scheme: dark;
+        --page: #0b1220;
+        --surface: #151f30;
+        --text: #edf2fb;
+        --muted: #a7b4c8;
+        --accent: #8db7ff;
+        --accent-soft: #203451;
+        --border: #2b3a50;
+        --shadow: 0 8px 24px rgba(0, 0, 0, .24);
+        --footer: #080e19;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px clamp(16px, 4vw, 48px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+    .brand img {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+      padding: 3px;
+    }
+    .brand span { line-height: 1.2; }
+    .theme-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    select, input {
+      font: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 52px;
+    }
+    .intro { text-align: center; margin-bottom: 28px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+    .intro p { margin: 0; color: var(--muted); }
+    .tools {
+      display: flex;
+      justify-content: center;
+      margin: 24px auto 34px;
+    }
+    .tools input { width: min(100%, 420px); }
+    .section { margin: 0 0 42px; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      font-size: 1.35rem;
+    }
+    .section-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 18px;
+    }
+    .teacher {
+      min-width: 0;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .teacher:hover { transform: translateY(-3px); }
+    .teacher img {
+      display: block;
+      width: 100%;
+      height: 178px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 11px;
+      background: var(--accent-soft);
+    }
+    .teacher-name {
+      margin: 12px 0 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    .subject { margin: 0; color: var(--muted); font-size: .88rem; }
+    .empty { display: none; text-align: center; color: var(--muted); padding: 24px; }
+    footer {
+      padding: 24px 16px;
+      background: var(--footer);
+      color: #fff;
+      text-align: center;
+      font-size: .9rem;
+    }
+    footer p { margin: 4px 0; }
+    @media (max-width: 520px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .theme-control { width: 100%; justify-content: space-between; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .teacher { padding: 10px; }
+      .teacher img { height: 150px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
 <body>
-    <h1  >Our Esteemed Teachers</h1>
-                                                                                                                                     
+  <header class="topbar">
+    <div class="brand">
+      <img src="school-logo.jpeg" alt="AMMHSS Edayaranmula school emblem">
+      <span>AMMHSS EDAYARANMULA</span>
+    </div>
+    <label class="theme-control" for="themeSelect">
+      <span>Appearance</span>
+      <select id="themeSelect" aria-label="Choose appearance">
+        <option value="system">System default</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+  </header>
 
-    <div class="section">
-        <div class="section-title">Upper Primary (UP)</div>
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/e/e9/37001sunu.jpg/156px-37001sunu.jpg" alt="Teacher Photo">
-            <div class="teacher-name">സുനു മേരി സാമുവൽ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/2/23/37001praisy.jpg" alt="Teacher Photo">
-            <div class="teacher-name">പ്രെയ്സി ചെറിയാൻ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/d/d0/37001jincy.jpg/159px-37001jincy.jpg" alt="Teacher Photo">
-            <div class="teacher-name">ജിൻസി യോഹന്നാൻ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="suja.jpg" alt="Teacher Photo">
-            <div class="teacher-name">ㅤസുജ ജേക്കബ് ㅤㅤㅤㅤㅤㅤㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="leema.jpg" alt="Teacher Photo">
-            <div class="teacher-name">ㅤലീമ മത്തായിㅤㅤㅤㅤㅤㅤㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="Roshin.jpeg" alt="Teacher Photo">
-            <div class="teacher-name">റോഷിൻ ആനി റോയ്</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/f/fd/37001_susant.jpeg/167px-37001_susant.jpeg" alt="Teacher Photo">
-            <div class="teacher-name">ㅤസൂസൻ ബേബിㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-           <img src="abin.jpg" alt="Teacher Photo">
-            <div class="teacher-name">എബിൻ ജിയോ മാത്യൂ</div>
-        </div>
-
-        <!-- Add more teachers as needed -->
+  <main>
+    <div class="intro">
+      <h1>Our Esteemed Teachers</h1>
+      <p>Meet the teachers and staff of AMMHSS Edayaranmula.</p>
+    </div>
+    <div class="tools">
+      <input id="teacherSearch" type="search" placeholder="Search teachers by name or subject…" aria-label="Search teachers">
     </div>
 
-    <div class="section">
-        <div class="section-title">High School(HS)</div>
-       
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/8/81/37001ads.jpg" alt="Teacher Photo">
-            <div class="teacher-name">അഞ്ജലി ദേവി എസ് ㅤㅤ(മലയാളം)</div>
-        </div>
+    <section class="section" aria-labelledby="up-title">
+      <h2 class="section-title" id="up-title">Upper Primary (UP)</h2>
+      <div class="grid">
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/e/e9/37001sunu.jpg/156px-37001sunu.jpg" alt="Sunu Mary Samuel"><h3 class="teacher-name">Sunu Mary Samuel</h3></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/2/23/37001praisy.jpg" alt="Praisy Cherian"><h3 class="teacher-name">Praisy Cherian</h3></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/d/d0/37001jincy.jpg/159px-37001jincy.jpg" alt="Jincy Yohannan"><h3 class="teacher-name">Jincy Yohannan</h3></article>
+        <article class="teacher"><img src="suja.jpg" alt="Suja Jacob"><h3 class="teacher-name">Suja Jacob</h3></article>
+        <article class="teacher"><img src="leema.jpg" alt="Leema Mathai"><h3 class="teacher-name">Leema Mathai</h3></article>
+        <article class="teacher"><img src="Roshin.jpeg" alt="Roshin Annie Roy"><h3 class="teacher-name">Roshin Annie Roy</h3></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/f/fd/37001_susant.jpeg/167px-37001_susant.jpeg" alt="Susan Baby"><h3 class="teacher-name">Susan Baby</h3></article>
+        <article class="teacher"><img src="abin.jpg" alt="Ebin Geo Mathew"><h3 class="teacher-name">Ebin Geo Mathew</h3></article>
+      </div>
+    </section>
 
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/4/4c/37001bkp.jpg" alt="Teacher Photo">
-            <div class="teacher-name ">ബിന്ദു കെ ഫിലിപ്പ് (മലയാളം)</div>
-        </div>
+    <section class="section" aria-labelledby="hs-title">
+      <h2 class="section-title" id="hs-title">High School (HS)</h2>
+      <div class="grid">
+        <article class="teacher"><img src="https://schoolwiki.in/images/8/81/37001ads.jpg" alt="Anjali Devi S"><h3 class="teacher-name">Anjali Devi S</h3><p class="subject">Malayalam</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/4/4c/37001bkp.jpg" alt="Bindu K Philip"><h3 class="teacher-name">Bindu K. Philip</h3><p class="subject">Malayalam</p></article>
+        <article class="teacher"><img src="lekshmy.png" alt="Lakshmi Prakash"><h3 class="teacher-name">Lakshmi Prakash</h3><p class="subject">English</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/1/1b/37001_sayna.jpeg/178px-37001_sayna.jpeg" alt="Sayana Varghese"><h3 class="teacher-name">Sayana Varghese</h3><p class="subject">English</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/8/8b/37001_jancy.jpeg/162px-37001_jancy.jpeg" alt="Jancy Varghese"><h3 class="teacher-name">Jancy Varghese</h3><p class="subject">Hindi</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/6/61/IMG-20181031-WA0044.jpg/190px-IMG-20181031-WA0044.jpg" alt="Sheena Mathew"><h3 class="teacher-name">Sheena Mathew</h3><p class="subject">Physical Science</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/0/03/37001_seena_joy.jpeg/188px-37001_seena_joy.jpeg" alt="Seena Joy"><h3 class="teacher-name">Seena Joy</h3><p class="subject">Physical Science</p></article>
+        <article class="teacher"><img src="Asha.jpeg" alt="Asha P Mathew"><h3 class="teacher-name">Asha P. Mathew</h3><p class="subject">Natural Science</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/7/7a/37001_rs.jpeg/185px-37001_rs.jpeg" alt="Rincy Santhosh"><h3 class="teacher-name">Rincy Santhosh</h3><p class="subject">Mathematics</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/9/96/37001_jt.jpeg" alt="Jebi Thomas"><h3 class="teacher-name">Jebi Thomas</h3><p class="subject">Social Science</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/6/6d/37001amj.jpg/183px-37001amj.jpg" alt="Aby Mathew Jacob"><h3 class="teacher-name">Aby Mathew Jacob</h3><p class="subject">Social Science</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/2/27/37001aneesh.jpg/185px-37001aneesh.jpg" alt="Aneesh Benjamin"><h3 class="teacher-name">Aneesh Benjamin</h3><p class="subject">Mathematics</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/e/ec/37001aap.jpg" alt="Ajith Abraham P"><h3 class="teacher-name">Ajith Abraham P.</h3><p class="subject">Physical Education</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/6/6d/37001tca.jpg/189px-37001tca.jpg" alt="Ajith Kumar T C"><h3 class="teacher-name">Ajith Kumar T. C.</h3><p class="subject">Music</p></article>
+      </div>
+    </section>
 
-        <div class="teacher">
-            <img src="lekshmy.png" alt="Teacher Photo">
-            <div class="teacher-name">ലക്ഷമി പ്രകാശ് ㅤㅤㅤ(ഇംഗ്ലീഷ്)ㅤㅤㅤ</div>
-        </div>
+    <section class="section" aria-labelledby="hss-title">
+      <h2 class="section-title" id="hss-title">Higher Secondary (HSS)</h2>
+      <div class="grid">
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/4/43/37001_tharakan.jpg/90px-37001_tharakan.jpg" alt="Varghese Mathew Tharakan"><h3 class="teacher-name">Varghese Mathew Tharakan</h3><p class="subject">English</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/9/9c/37001_mariamma.jpg/93px-37001_mariamma.jpg" alt="Mariamma George"><h3 class="teacher-name">Mariamma George</h3><p class="subject">Malayalam</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/b/be/37001_leena.jpg/96px-37001_leena.jpg" alt="Leena K Easo"><h3 class="teacher-name">Leena K. Easo</h3><p class="subject">Chemistry</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/0/0b/37001_mary.jpg/94px-37001_mary.jpg" alt="K Mary John"><h3 class="teacher-name">K. Mary John</h3><p class="subject">Zoology</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/a/a8/37001_mathew.jpg/93px-37001_mathew.jpg" alt="Mathew Thomas"><h3 class="teacher-name">Mathew Thomas</h3><p class="subject">Accountancy</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/9/9b/37001_mareena.jpg/94px-37001_mareena.jpg" alt="Merina Varghese"><h3 class="teacher-name">Merina Varghese</h3><p class="subject">Computer Application</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/c/c3/37001_REENY.jpg/92px-37001_REENY.jpg" alt="Reeny Abraham"><h3 class="teacher-name">Reeny Abraham</h3><p class="subject">Mathematics</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/9/90/37001_jeenu.jpg/94px-37001_jeenu.jpg" alt="Jeenu Mary Varghese"><h3 class="teacher-name">Jeenu Mary Varghese</h3><p class="subject">Chemistry</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/b/ba/37001_teena.jpg/95px-37001_teena.jpg" alt="Teena Abraham"><h3 class="teacher-name">Teena Abraham</h3><p class="subject">English</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/e/ef/37001_siby.jpg/97px-37001_siby.jpg" alt="Siby Mathai"><h3 class="teacher-name">Siby Mathai</h3><p class="subject">Physics</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/0/0d/37001_bilby.jpg" alt="Bilby Joseph"><h3 class="teacher-name">Bilby Joseph</h3><p class="subject">Political Science</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/e/e5/37001_anupama.jpg" alt="Anupama L"><h3 class="teacher-name">Anupama L.</h3><p class="subject">Geography</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/3/3f/37001_sangeetha.jpg" alt="Sangeetha M Das"><h3 class="teacher-name">Sangeetha M. Das</h3><p class="subject">Economics</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/8/82/37001_remya.jpg" alt="Remya Varghese"><h3 class="teacher-name">Remya Varghese</h3><p class="subject">Economics</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/2/2b/37001_linu.jpg" alt="Linu K Varghese"><h3 class="teacher-name">Linu K. Varghese</h3><p class="subject">Hindi</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/9/96/37001_ancy.jpeg/91px-37001_ancy.jpeg" alt="Ancy Rajan"><h3 class="teacher-name">Ancy Rajan</h3><p class="subject">History</p></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/1/14/37001_detty.jpeg/91px-37001_detty.jpeg" alt="Detty Mary John"><h3 class="teacher-name">Detty Mary John</h3><p class="subject">Business Studies</p></article>
+      </div>
+    </section>
 
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/1/1b/37001_sayna.jpeg/178px-37001_sayna.jpeg" alt="Teacher Photo">
-            <div class="teacher-name">സയന വർഗീസ് ㅤㅤ (ഇംഗ്ലീഷ്)ㅤㅤㅤㅤㅤㅤㅤ</div>
-        </div>
+    <section class="section" aria-labelledby="staff-title">
+      <h2 class="section-title" id="staff-title">HS Staff</h2>
+      <div class="grid">
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/d/df/37001gz.jpg/146px-37001gz.jpg" alt="George Scaria"><h3 class="teacher-name">George Scaria</h3></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/thumb/9/91/37001mathaimm.jpg/147px-37001mathaimm.jpg" alt="Mathai Mathew"><h3 class="teacher-name">Mathai Mathew</h3></article>
+        <article class="teacher"><img src="https://schoolwiki.in/images/e/e8/37001manoj.jpg" alt="Thomas George"><h3 class="teacher-name">Thomas George</h3></article>
+        <article class="teacher"><img src="manish.jpg" alt="Manish Mathews"><h3 class="teacher-name">Manish Mathews</h3></article>
+      </div>
+    </section>
+    <p class="empty" id="emptyMessage">No teachers match your search.</p>
+  </main>
 
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/8/8b/37001_jancy.jpeg/162px-37001_jancy.jpeg" alt="Teacher Photo">
-            <div class="teacher-name"> ജാൻസി വർഗീസ്  ㅤㅤㅤ (ഹിന്ദി)ㅤㅤㅤㅤㅤㅤㅤ</div>
-        </div>
-        
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/6/61/IMG-20181031-WA0044.jpg/190px-IMG-20181031-WA0044.jpg" alt="Teacher Photo">
-            <div class="teacher-name">ഷീന മാത്യു (ഫിസിക്കൽ സയൻസ്)</div>
-        </div>
-        
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/0/03/37001_seena_joy.jpeg/188px-37001_seena_joy.jpeg" alt="Teacher Photo">
-            <div class="teacher-name">സീന ജോയ് (ഫിസിക്കൽ സയൻസ്)</div>
-        </div>
-        
-        <div class="teacher">
-            <img src="Asha.jpeg" alt="Teacher Photo">
-            <div class="teacher-name">ആഷ പി മാത്യു (നാച്ചുറൽ സയൻസ്)</div>
-        </div>
+  <footer>
+    <p>&copy; 1919 AMMHSS Edayaranmula. All rights reserved.</p>
+    <p>School Staff Directory</p>
+  </footer>
 
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/7/7a/37001_rs.jpeg/185px-37001_rs.jpeg" alt="Teacher Photo">
-            <div class="teacher-name">റിൻസി സന്തോഷ് (ഗണിതം)</div>
-        </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const select = document.getElementById('themeSelect');
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+      const savedTheme = localStorage.getItem('ammhss-theme');
+      const initialTheme = ['light', 'dark', 'system'].includes(savedTheme) ? savedTheme : 'system';
 
-    
+      function applyTheme(theme) {
+        select.value = theme;
+        if (theme === 'system') {
+          root.removeAttribute('data-theme');
+        } else {
+          root.setAttribute('data-theme', theme);
+        }
+      }
 
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/9/96/37001_jt.jpeg" alt="Teacher Photo">
-            <div class="teacher-name">ജെബി തോമസ് (സോഷ്യൽ സയൻസ്)</div>
-        </div>
+      applyTheme(initialTheme);
+      select.addEventListener('change', () => {
+        localStorage.setItem('ammhss-theme', select.value);
+        applyTheme(select.value);
+      });
+      systemTheme.addEventListener?.('change', () => {
+        if (select.value === 'system') applyTheme('system');
+      });
 
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/6/6d/37001amj.jpg/183px-37001amj.jpg" alt="Teacher Photo">
-            <div class="teacher-name">എബി മാത്യു ജേക്കബ്(സോഷ്യൽ സയൻസ്)</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/2/27/37001aneesh.jpg/185px-37001aneesh.jpg" alt="Teacher Photo">
-            <div class="teacher-name">അനീഷ് ബഞ്ചമിൻ (ഗണിതം)  </div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/e/ec/37001aap.jpg" alt="Teacher Photo">
-            <div class="teacher-name">അജിത്ത് ഏബ്രഹാം പി (പി. ഇ)</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/6/6d/37001tca.jpg/189px-37001tca.jpg" alt="Teacher Photo">
-            <div class="teacher-name">അജിത്ത് കുമാർ ㅤ റ്റി.സിㅤㅤㅤ (മ്യൂസിക്)</div>
-        </div>
-
-        
-        <!-- Add more teachers as needed -->
-    </div>
-
-    <div class="section">
-        <div class="section-title">Higher Secondary(HSS)</div>
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/4/43/37001_tharakan.jpg/90px-37001_tharakan.jpg" alt="Teacher Photo">
-            <div class="teacher-name">വർഗ്ഗീസ് മാത്യു തരകൻㅤ(ഇംഗ്ലീഷ്)</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/9/9c/37001_mariamma.jpg/93px-37001_mariamma.jpg" alt="Teacher Photo">
-            <div class="teacher-name">മറിയാമ്മ ജോർജ്ജ്ㅤ(മലയാളം)</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/b/be/37001_leena.jpg/96px-37001_leena.jpg" alt="Teacher Photo">
-            <div class="teacher-name">ലീന കെ ഈശോㅤㅤ(കെമിസ്ട്രി)ㅤㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/0/0b/37001_mary.jpg/94px-37001_mary.jpg" alt="Teacher Photo">
-            <div class="teacher-name">കെ. മേരി ജോൺㅤㅤ(സുവോളജി)ㅤㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/a/a8/37001_mathew.jpg/93px-37001_mathew.jpg" alt="Teacher Photo">
-            <div class="teacher-name">മാത്യു തോമസ്ㅤ(അക്കൗണ്ടൻസി)ㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/9/9b/37001_mareena.jpg/94px-37001_mareena.jpg" alt="Teacher Photo">
-            <div class="teacher-name">മെറീനവർഗ്ഗീസ് (കമ്പ്യൂട്ടർ അപ്ലിക്കേഷൻ)</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/c/c3/37001_REENY.jpg/92px-37001_REENY.jpg" alt="Teacher Photo">
-            <div class="teacher-name">റീനി ഏബ്രഹാംㅤ(മാത്തമാറ്റിക്സ്)ㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/9/90/37001_jeenu.jpg/94px-37001_jeenu.jpg" alt="Teacher Photo">
-            <div class="teacher-name">ജീനു മേരി വർഗ്ഗീസ്ㅤ(കെമിസ്ട്രി)</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/b/ba/37001_teena.jpg/95px-37001_teena.jpg" alt="Teacher Photo">
-            <div class="teacher-name">ടീന ഏബ്രഹാം ㅤㅤㅤ(ഇംഗ്ലീഷ്)ㅤㅤㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/e/ef/37001_siby.jpg/97px-37001_siby.jpg" alt="Teacher Photo">
-            <div class="teacher-name">സിബി മത്തായി ㅤㅤㅤ(ഫിസിക്സ്)ㅤㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/0/0d/37001_bilby.jpg" alt="Teacher Photo">
-            <div class="teacher-name">ബിൽബിജോസഫ് (പൊളിറ്റിക്കൽ സയൻസ്)</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/e/e5/37001_anupama.jpg" alt="Teacher Photo">
-            <div class="teacher-name">അനൂപ എൽ ㅤㅤ(ജിയോഗ്രഫി)ㅤㅤㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/3/3f/37001_sangeetha.jpg" alt="Teacher Photo">
-            <div class="teacher-name">സംഗീത എം ദാസ് ㅤ(ഇക്കണോമിക്സ്)</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/8/82/37001_remya.jpg" alt="Teacher Photo">
-            <div class="teacher-name">രമ്യ വർഗ്ഗീസ് ㅤㅤ(ഇക്കണോമിക്സ്)ㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/2/2b/37001_linu.jpg" alt="Teacher Photo">
-            <div class="teacher-name">ㅤㅤലിനു കെ ㅤㅤㅤവർഗ്ഗീസ് ㅤㅤㅤ(ഹിന്ദി)ㅤㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/9/96/37001_ancy.jpeg/91px-37001_ancy.jpeg" alt="Teacher Photo">
-            <div class="teacher-name">ആൻസി രാജൻ ㅤㅤㅤㅤ(ഹിസ്റ്ററി)ㅤㅤㅤ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/1/14/37001_detty.jpeg/91px-37001_detty.jpeg" alt="Teacher Photo">
-            <div class="teacher-name">ഡെറ്റി മേരി ജോൺ (ബിസിനസ്സ്റ്റഡീസ്)</div>
-        </div>
-        <!-- Add more teachers as needed -->
-    </div>
-
-    <div class="section">
-        <div class="section-title">HS Staff</div>
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/d/df/37001gz.jpg/146px-37001gz.jpg" alt="Teacher Photo">
-            <div class="teacher-name">ജോർജ് സ്‌കറിയ</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/thumb/9/91/37001mathaimm.jpg/147px-37001mathaimm.jpg" alt="Teacher Photo">
-            <div class="teacher-name">മത്തായി മാത്യു</div>
-        </div>
-
-        <div class="teacher">
-            <img src="https://schoolwiki.in/images/e/e8/37001manoj.jpg" alt="Teacher Photo">
-            <div class="teacher-name">തോമസ് ജോർജ്</div>
-        </div>
-
-        <div class="teacher">
-            <img src="manish.jpg" alt="Teacher Photo">
-            <div class="teacher-name">മനീഷ് മാത്യൂസ്</div>
-        </div>
-        <!-- Add more teachers as needed -->
-    </div>
-
-    <!--
-        <div class="teacher">
-            <img src="teacher2.jpg" alt="Teacher Photo">
-            <div class="teacher-name">Ms. Johnson</div>
-        </div>
-                                                                                                                                      
-    
-    
-    <div class="section">
-        <div class="section-title">HSS Staff</div>
-        
-        
-
-        <div class="teacher">
-            <img src="teacher5.jpg" alt="Teacher Photo">
-            <div class="teacher-name">Ms. Wilson</div>
-        </div>
-        
-    
-    </div>
-    --> 
-     <footer>
-        <p>&copy; 1919 AMMHSS EDAYARANMULA. All rights reserved.</p>
-        <p>&copy; LK 2021-24 LK 2022-25. All rights reserved.</p>
-    </footer>
-
+      const search = document.getElementById('teacherSearch');
+      const cards = [...document.querySelectorAll('.teacher')];
+      const empty = document.getElementById('emptyMessage');
+      search.addEventListener('input', () => {
+        const term = search.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        cards.forEach(card => {
+          const match = card.textContent.toLocaleLowerCase().includes(term);
+          card.hidden = !match;
+          if (match) visible++;
+        });
+        document.querySelectorAll('.section').forEach(section => {
+          section.hidden = !section.querySelector('.teacher:not([hidden])');
+        });
+        empty.style.display = visible ? 'none' : 'block';
+      });
+    })();
+  </script>
 </body>
 </html>
